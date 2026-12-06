@@ -1,0 +1,14 @@
+[
+  {
+    "customer_id": "CUST-0001",
+    "name": "Budi Santoso",
+    "phone": "6281234567890",
+    "region": "Kota Mataram",
+    "district": "Cakranegara",
+    "address": "Jl. Pejanggik No. 12, depan apotek",
+    "joined_at": "2026-12-06T09:00:00+08:00",
+    "total_orders": 1,
+    "total_spent": 56000,
+    "last_order_at": "2026-12-06T09:15:00+08:00"
+  }
+]
