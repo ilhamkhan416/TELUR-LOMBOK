@@ -16,7 +16,7 @@ const STORE_CONFIG = {
   ordersPath: "data/orders.json",
 
   // Kontak Admin & Rekening Transfer Manual
-  adminWhatsapp: "6281234567890",
+  adminWhatsapp: "6283842552028",
   bankAccounts: [
     { bank: "BCA", number: "1234567890", holder: "Lombok Egg Official" },
     { bank: "BRI", number: "0987654321", holder: "Lombok Egg Official" }
