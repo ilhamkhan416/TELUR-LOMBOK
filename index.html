@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lombok Egg</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+</head>
+<body>
+  <div class="top-promo">
+    <span id="topPromoText"></span>
+    <a href="admin.html">Panel Admin →</a>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-main">
+        <a href="index.html" class="brand-link">
+          <div class="brand-logo-wrap" id="brandLogoSlot"></div>
+          <div>
+            <div class="brand-title" id="brandNameText"></div>
+            <div class="brand-sub" id="brandTaglineText"></div>
+          </div>
+        </a>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" class="btn-pill" id="openOrdersBtn">Cek Pesanan</button>
+          <button type="button" class="btn-pill primary" id="openCartBtn">
+            Keranjang <span class="badge-count" id="cartBadge">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="search-strip">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Cari jenis telur: ayam ras, kampung, bebek, telur asin, puyuh..."
+        />
+        <div class="location-banner">
+          <span id="locationLeftText"></span>
+          <span id="locationRightText" style="font-weight:800;"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-banner">
+      <span class="hero-tag" id="heroBadgeText"></span>
+      <h1 id="heroTitleText"></h1>
+      <p id="heroDescText"></p>
+    </section>
+
+    <nav class="category-bar" id="categoryBar" aria-label="Kategori Telur"></nav>
+
+    <div class="section-header">
+      <h2 class="section-title">Katalog Aneka Telur</h2>
+      <span style="font-size:12px;color:var(--text-muted);" id="productCountLabel"></span>
+    </div>
+
+    <section class="product-grid" id="productGrid"></section>
+  </main>
+
+  <div class="floating-cart" id="floatingCart" style="display:none;">
+    <div>
+      <div class="floating-cart-meta" id="floatingItemText"></div>
+      <div class="floating-cart-total" id="floatingTotalText"></div>
+    </div>
+    <button type="button" class="btn-checkout-main" id="floatingCheckoutBtn">Lanjut Checkout →</button>
+  </div>
+
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title">Detail Pesanan & Checkout WA</h3>
+        <button type="button" class="btn-close" id="closeCartBtn">✕</button>
+      </div>
+
+      <div id="cartItemsBox" style="margin-bottom:12px;"></div>
+      <div class="summary-box" id="cartSummaryBox"></div>
+
+      <form id="checkoutForm">
+        <div class="form-group">
+          <label class="form-label" for="custName">Nama Lengkap Pembeli *</label>
+          <input type="text" id="custName" class="form-control" required placeholder="Contoh: Siti Rahmawati" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="custPhone">Nomor WhatsApp Aktif *</label>
+          <input type="tel" id="custPhone" class="form-control" required placeholder="Contoh: 081234567890" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="custRegion">Kabupaten / Kota di Lombok *</label>
+          <select id="custRegion" class="form-control" required></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="custDistrict">Kecamatan / Desa *</label>
+          <input type="text" id="custDistrict" class="form-control" required placeholder="Contoh: Cakranegara / Narmada / Praya" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="custAddress">Alamat Lengkap & Patokan *</label>
+          <textarea id="custAddress" rows="2" class="form-control" required placeholder="Nama jalan, nomor rumah, atau patokan lokasi"></textarea>
+        </div>
+
+        <div class="summary-box" style="background:#FFFBEB;border-color:#FDE68A;">
+          <div style="font-weight:800;font-size:12px;margin-bottom:4px;color:#78350F;">Rekening Transfer Manual:</div>
+          <div id="bankListBox" style="font-size:12px;color:#451A03;"></div>
+        </div>
+
+        <button type="submit" class="btn-wa-full" id="checkoutWaBtn">
+          Kirim Pesanan Otomatis ke WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="ordersModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title">Cek Status Pesanan</h3>
+        <button type="button" class="btn-close" id="closeOrdersBtn">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="trackPhoneInput">Cari pakai Nomor WA (opsional)</label>
+        <div style="display:flex;gap:8px;">
+          <input type="tel" id="trackPhoneInput" class="form-control" placeholder="0812xxxx atau kosongkan untuk terbaru" />
+          <button type="button" class="btn-pill primary" id="searchTrackBtn">Cari</button>
+        </div>
+      </div>
+      <div id="ordersListBox"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/brand.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
