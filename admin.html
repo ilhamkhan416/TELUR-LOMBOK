@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin — Lombok Egg</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <div class="admin-header-bar">
+    <div class="container admin-top-flex">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="brand-logo-wrap" id="adminBrandLogo"></div>
+        <div>
+          <div class="brand-title" id="adminStoreTitle">Panel Admin</div>
+          <div class="brand-sub">Verifikasi Bayar • Kirim • Selesai di GitHub</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn-pill" id="refreshDataBtn">Muat Ulang</button>
+        <a href="index.html" class="btn-pill primary" style="text-decoration:none;">← Katalog</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="admin-card">
+      <h2 class="admin-card-title">1. Token Akses GitHub (Lokal di Browser Admin)</h2>
+      <div class="token-row">
+        <input
+          type="password"
+          id="ghTokenInput"
+          class="form-control"
+          placeholder="Tempel GitHub Fine-Grained Token (Contents: Read & Write)"
+        />
+        <button type="button" class="btn-pill primary" id="saveTokenBtn">Simpan Token</button>
+      </div>
+      <p id="tokenStatusText" style="font-size:12px;color:var(--text-muted);margin-top:8px;"></p>
+    </section>
+
+    <section class="admin-card">
+      <h2 class="admin-card-title">2. Daftar Pesanan & Update Status</h2>
+      <div class="filter-tabs">
+        <button type="button" class="cat-btn active" data-filter-status="ALL">Semua</button>
+        <button type="button" class="cat-btn" data-filter-status="PENDING_PAYMENT">Menunggu Bayar</button>
+        <button type="button" class="cat-btn" data-filter-status="VERIFIED">Terverifikasi</button>
+        <button type="button" class="cat-btn" data-filter-status="SHIPPING">Sedang Dikirim</button>
+        <button type="button" class="cat-btn" data-filter-status="COMPLETED">Selesai</button>
+      </div>
+      <div id="adminOrdersList"></div>
+    </section>
+
+    <section class="admin-card">
+      <h2 class="admin-card-title">3. Rekap Pelanggan Selesai Order (Kebutuhan Promo)</h2>
+      <div id="adminCustomersList"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/brand.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
