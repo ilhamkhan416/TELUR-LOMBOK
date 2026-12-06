@@ -1,0 +1,26 @@
+[
+  {
+    "order_id": "LMB-20261206-001",
+    "created_at": "2026-12-06T09:15:00+08:00",
+    "customer": {
+      "name": "Budi Santoso",
+      "phone": "6281234567890",
+      "region": "Kota Mataram",
+      "district": "Cakranegara",
+      "address": "Jl. Pejanggik No. 12, depan apotek"
+    },
+    "items": [
+      {
+        "id": "ayam-ras-tray",
+        "name": "Telur Ayam Ras (1 Tray)",
+        "unit": "Isi 30 Butir",
+        "price": 56000,
+        "qty": 1
+      }
+    ],
+    "shipping_fee": 0,
+    "total_amount": 56000,
+    "status": "COMPLETED",
+    "updated_at": "2026-12-06T10:00:00+08:00"
+  }
+]
