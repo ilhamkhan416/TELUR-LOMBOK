@@ -8,12 +8,13 @@ const STORE_CONFIG = {
   locationNoteLeft: "Pengiriman ke seluruh wilayah Pulau Lombok • Gratis Ongkir",
   locationNoteRight: "Checkout Langsung WA",
 
-  // Pengaturan Repository GitHub
-  githubOwner: "USERNAME_GITHUB_KAMU",
-  githubRepo: "lombok-egg",
-  githubBranch: "main",
+    // Pengaturan Repository GitHub
+  githubOwner: "ilhamkhan416",
+  githubRepo: "TELUR-LOMBOK",
+  githubBranch: "main", // ubah ke "master" jika branch utama repo memakai master
   customersPath: "data/customers.json",
   ordersPath: "data/orders.json",
+
 
   // Kontak Admin & Rekening Transfer Manual
   adminWhatsapp: "6283842552028",
